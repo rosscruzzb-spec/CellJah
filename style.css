@@ -1,0 +1,142 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f7f5fa;
+    color: #292333;
+}
+
+/* ENCABEZADO */
+
+.header {
+    background: #5b2a86;
+    color: white;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+}
+
+.logo span {
+    color: #e3c6ff;
+}
+
+/* MENÚ */
+
+.menu {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    background-color: #7b3db0;
+}
+
+/* BOTÓN WHATSAPP */
+
+.whatsapp {
+    background-color: #25D366 !important;
+    font-weight: bold;
+}
+
+.whatsapp:hover {
+    background-color: #1ebe5d !important;
+}
+
+/* CONTENIDO */
+
+.contenido {
+    min-height: 70vh;
+}
+
+/* PIE DE PÁGINA */
+
+.footer {
+    background-color: #24152f;
+    color: white;
+    padding: 35px 6%;
+    margin-top: 40px;
+}
+
+.footer-contenido {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.footer h3 {
+    margin-bottom: 10px;
+    color: #d9b7f7;
+}
+
+.footer p {
+    margin-bottom: 7px;
+    color: #ddd;
+}
+
+.footer a {
+    color: #d9b7f7;
+    text-decoration: none;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #493655;
+    margin-top: 25px;
+    padding-top: 20px;
+    color: #aaa;
+}
+
+/* VISTA PARA CELULARES */
+
+@media (max-width: 768px) {
+
+    .header {
+        justify-content: center;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+
+    .menu a {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+
+    .logo {
+        width: 100%;
+    }
+
+    .footer-contenido {
+        flex-direction: column;
+        text-align: center;
+    }
+}

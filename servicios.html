@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reparaciones | Cell Jah</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .servicios-header {
+            background: linear-gradient(135deg, #5b2a86, #8e54c7);
+            color: white;
+            text-align: center;
+            padding: 60px 8%;
+        }
+
+        .servicios-header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .servicios-header p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        .servicios {
+            padding: 60px 8%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .servicios h2 {
+            text-align: center;
+            color: #5b2a86;
+            margin-bottom: 15px;
+            font-size: 32px;
+        }
+
+        .descripcion {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 40px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .servicio {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .servicio:hover {
+            transform: translateY(-6px);
+        }
+
+        .servicio-icono {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .servicio h3 {
+            color: #5b2a86;
+            margin-bottom: 12px;
+        }
+
+        .servicio p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .diagnostico {
+            margin-top: 50px;
+            background: #eee8f4;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .diagnostico h2 {
+            margin-bottom: 15px;
+        }
+
+        .diagnostico p {
+            max-width: 750px;
+            margin: 0 auto 25px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .boton-whatsapp {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .boton-whatsapp:hover {
+            background: #1ebe5d;
+        }
+
+        @media (max-width: 800px) {
+
+            .servicios-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .servicios-header h1 {
+                font-size: 34px;
+            }
+
+            .servicios {
+                padding: 45px 6%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            Cell <span>Jah</span>
+        </a>
+
+        <nav class="menu">
+
+            <a href="index.html">
+                Inicio
+            </a>
+
+            <a href="servicios.html">
+                Reparaciones
+            </a>
+
+            <a href="accesorios.html">
+                Accesorios
+            </a>
+
+            <a href="telefono.html">
+                Teléfonos
+            </a>
+
+            <a href="contacto.html">
+                Contacto
+            </a>
+
+            <a href="ubicacion.html">
+                📍 Cómo llegar
+            </a>
+
+            <a class="whatsapp"
+               href="https://wa.me/50375638371"
+               target="_blank">
+                WhatsApp
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- CONTENIDO -->
+
+    <main class="contenido">
+
+
+        <!-- ENCABEZADO -->
+
+        <section class="servicios-header">
+
+            <h1>
+                🔧 Reparaciones
+            </h1>
+
+            <p>
+                En Cell Jah revisamos y reparamos
+                diferentes problemas de celulares.
+            </p>
+
+        </section>
+
+
+        <!-- SERVICIOS -->
+
+        <section class="servicios">
+
+            <h2>
+                ¿Qué problema tiene tu celular?
+            </h2>
+
+            <p class="descripcion">
+                Estos son algunos de los servicios que
+                puedes consultar con nosotros.
+            </p>
+
+
+            <div class="servicios-grid">
+
+
+                <div class="servicio">
+
+                    <div class="servicio-icono">
+                        📱
+                    </div>
+
+                    <h3>
+                        Cambio de pantalla
+                    </h3>
+
+                    <p>
+                        Si la pantalla está dañada,
+                        quebrada o presenta problemas,
+                        consulta por el reemplazo.
+                    </p>
+
+                </div>
+
+
+                <div class="servicio">
+
+                    <div class="servicio-icono">
+                        🔋
+                    </div>
+
+                    <h3>
+                        Cambio de batería
+                    </h3>
+
+                    <p>
+                        Revisión y posible reemplazo
+                        de batería según el modelo
+                        del teléfono.
+                    </p>
+
+                </div>
+
+
+                <div class="servicio">
+
+                    <div class="servicio-icono">
+                        🔌
+                    </div>
+
+                    <h3>
+                        Problemas de carga
+                    </h3>
+
+                    <p>
+                        Si tu teléfono no carga
+                        correctamente, podemos revisar
+                        el centro de carga.
+                    </p>
+
+                </div>
+
+
+                <div class="servicio">
+
+                    <div class="servicio-icono">
+                        🔊
+                    </div>
+
+                    <h3>
+                        Audio
+                    </h3>
+
+                    <p>
+                        Revisión de problemas relacionados
+                        con altavoz, micrófono y sonido.
+                    </p>
+
+                </div>
+
+
+                <div class="servicio">
+
+                    <div class="servicio-icono">
+                        📷
+                    </div>
+
+                    <h3>
+                        Cámaras
+                    </h3>
+
+                    <p>
+                        Revisión de problemas con la
+                        cámara del dispositivo.
+                    </p>
+
+                </div>
+
+
+                <div class="servicio">
+
+                    <div class="servicio-icono">
+                        ⚙️
+                    </div>
+
+                    <h3>
+                        Software
+                    </h3>
+
+                    <p>
+                        Consulta por problemas relacionados
+                        con el funcionamiento del sistema.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- DIAGNÓSTICO -->
+
+            <div class="diagnostico">
+
+                <h2>
+                    🔍 ¿No sabes qué tiene tu celular?
+                </h2>
+
+                <p>
+                    No te preocupes. Para darte un diagnóstico
+                    correcto necesitamos revisar físicamente
+                    el equipo. Visítanos en nuestro local y
+                    podremos evaluar el problema.
+                </p>
+
+                <a class="boton-whatsapp"
+                   href="https://wa.me/50375638371"
+                   target="_blank">
+
+                    💬 Consultar por WhatsApp
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="footer">
+
+        <div class="footer-contenido">
+
+            <div>
+
+                <h3>
+                    Cell Jah
+                </h3>
+
+                <p>
+                    Reparación y servicio técnico
+                    de celulares.
+                </p>
+
+                <p>
+                    Accesorios y teléfonos disponibles.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Contacto
+                </h3>
+
+                <p>
+                    📱 WhatsApp: 7563-8371
+                </p>
+
+                <p>
+                    💬 Atención por WhatsApp
+                </p>
+
+                <p>
+                    📍 Cell Jah
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Horario de atención
+                </h3>
+
+                <p>
+                    Lunes a sábado:
+                    7:00 a. m. - 4:00 p. m.
+                </p>
+
+                <p>
+                    Domingo:
+                    7:00 a. m. - 12:00 p. m.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Ubicación
+                </h3>
+
+                <p>
+                    Encuéntranos en nuestro local.
+                </p>
+
+                <a href="https://maps.app.goo.gl/SsG3PmejGsieqbSR9?g_st=ic"
+                   target="_blank">
+
+                    🗺️ Ver ubicación en Google Maps
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            ©️ 2026 Cell Jah - Todos los derechos reservados.
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
