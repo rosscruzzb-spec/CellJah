@@ -7,15 +7,9 @@
     <title>Panel del propietario | Cell Jah</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* =========================
-           FONDO
-        ========================= */
         body {
             background: #eef4fc;
         }
-        /* =========================
-           ENCABEZADO
-        ========================= */
         .panel-header {
             background: linear-gradient(
                 135deg,
@@ -52,9 +46,6 @@
             margin: 0;
             opacity: 0.9;
         }
-        /* =========================
-           CONTENIDO
-        ========================= */
         .panel {
             max-width: 1100px;
             margin: auto;
@@ -73,9 +64,6 @@
             color: #59677d;
             line-height: 1.6;
         }
-        /* =========================
-           TARJETAS
-        ========================= */
         .opciones {
             display: grid;
             grid-template-columns:
@@ -98,7 +86,6 @@
                 border-color 0.3s ease;
             overflow: hidden;
         }
-        /* Línea superior */
         .opcion::before {
             content: "";
             position: absolute;
@@ -123,9 +110,6 @@
         .opcion:hover::before {
             transform: scaleX(1);
         }
-        /* =========================
-           ICONOS
-        ========================= */
         .opcion-icono {
             width: 80px;
             height: 80px;
@@ -146,9 +130,6 @@
                 scale(1.08);
             background: #c5d9f3;
         }
-        /* =========================
-           TEXTOS
-        ========================= */
         .opcion h3 {
             color: #174a91;
             font-size: 22px;
@@ -159,9 +140,6 @@
             line-height: 1.6;
             margin-bottom: 22px;
         }
-        /* =========================
-           BOTONES
-        ========================= */
         .boton-panel {
             display: inline-block;
             background: #174a91;
@@ -183,9 +161,6 @@
                 0 6px 15px
                 rgba(16,47,99,0.25);
         }
-        /* =========================
-           CERRAR SESIÓN
-        ========================= */
         .cerrar {
             text-align: center;
             margin-top: 45px;
@@ -204,9 +179,6 @@
             transform:
                 translateY(-2px);
         }
-        /* =========================
-           CELULARES
-        ========================= */
         @media (max-width: 700px) {
             .panel-header {
                 padding:
@@ -260,7 +232,9 @@
              OPCIONES
         ========================= -->
         <div class="opciones">
-            <!-- TELÉFONOS -->
+            <!-- =========================
+                 TELÉFONOS
+            ========================= -->
             <div class="opcion">
                 <div class="opcion-icono">
                     📱
@@ -273,12 +247,14 @@
                     los teléfonos disponibles.
                 </p>
                 <a
-                    href="#"
+                    href="admin-telefonos.html"
                     class="boton-panel">
                     Administrar teléfonos
                 </a>
             </div>
-            <!-- ACCESORIOS -->
+            <!-- =========================
+                 ACCESORIOS
+            ========================= -->
             <div class="opcion">
                 <div class="opcion-icono">
                     🛒
@@ -291,12 +267,14 @@
                     disponibles en Cell Jah.
                 </p>
                 <a
-                    href="#"
+                    href="admin-accesorios.html"
                     class="boton-panel">
                     Administrar accesorios
                 </a>
             </div>
-            <!-- REPARACIONES -->
+            <!-- =========================
+                 REPARACIONES
+            ========================= -->
             <div class="opcion">
                 <div class="opcion-icono">
                     🔧
@@ -314,7 +292,9 @@
                     Administrar reparaciones
                 </a>
             </div>
-            <!-- CONTACTO -->
+            <!-- =========================
+                 CONTACTO
+            ========================= -->
             <div class="opcion">
                 <div class="opcion-icono">
                     📞
