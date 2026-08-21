@@ -1,103 +1,237 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
     <title>Teléfonos | Cell Jah</title>
-
     <link rel="stylesheet" href="style.css">
-
     <style>
-
+        /* =========================
+           ENCABEZADO
+        ========================= */
         .telefonos-header {
-            background: linear-gradient(135deg, #5b2a86, #8e54c7);
+            background: linear-gradient(
+                135deg,
+                #174a91,
+                #3f72b5
+            );
             color: white;
             text-align: center;
-            padding: 60px 8%;
+            padding: 80px 8%;
         }
-
         .telefonos-header h1 {
-            font-size: 42px;
-            margin-bottom: 15px;
+            font-size: 48px;
+            margin-bottom: 18px;
         }
-
         .telefonos-header p {
-            font-size: 18px;
+            font-size: 19px;
             max-width: 700px;
             margin: auto;
             line-height: 1.6;
         }
-
+        /* =========================
+           CATÁLOGO
+        ========================= */
         .catalogo {
-            padding: 60px 8%;
+            padding: 70px 8%;
             max-width: 1200px;
             margin: auto;
         }
-
         .catalogo h2 {
             text-align: center;
-            color: #5b2a86;
+            color: #174a91;
             font-size: 32px;
-            margin-bottom: 12px;
+            margin-bottom: 15px;
         }
-
         .intro {
             text-align: center;
             max-width: 750px;
-            margin: 0 auto 40px;
-            color: #666;
+            margin: 0 auto 45px;
+            color: #59677d;
             line-height: 1.6;
         }
-
+        /* =========================
+           TELÉFONOS
+        ========================= */
+        .telefonos-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(3, 1fr);
+            gap: 25px;
+        }
+        /* =========================
+           TARJETA
+        ========================= */
         .telefono-card {
+            position: relative;
             background: white;
-            max-width: 700px;
-            margin: auto;
-            padding: 35px;
             border-radius: 18px;
+            overflow: hidden;
             text-align: center;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+            box-shadow:
+                0 5px 20px
+                rgba(16, 47, 99, 0.08);
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
         }
-
-        .telefono-icono {
-            font-size: 75px;
-            margin-bottom: 20px;
+        /* Línea azul superior */
+        .telefono-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #174a91;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition:
+                transform 0.3s ease;
+            z-index: 2;
         }
-
-        .telefono-card h3 {
-            color: #5b2a86;
-            font-size: 26px;
+        .telefono-card:hover {
+            transform:
+                translateY(-8px);
+            border-color:
+                #9bbbe3;
+            box-shadow:
+                0 12px 28px
+                rgba(16, 47, 99, 0.16);
+        }
+        .telefono-card:hover::before {
+            transform:
+                scaleX(1);
+        }
+        /* =========================
+           IMAGEN
+        ========================= */
+        .telefono-imagen {
+            width: 100%;
+            height: 250px;
+            background:
+                linear-gradient(
+                    135deg,
+                    #dce9ff,
+                    #edf3fc
+                );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        .telefono-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition:
+                transform 0.3s ease;
+        }
+        .telefono-card:hover
+        .telefono-imagen img {
+            transform:
+                scale(1.05);
+        }
+        /* =========================
+           SIN TELÉFONOS
+        ========================= */
+        .sin-telefonos {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: #eef4fc;
+            border: 1px solid #c5d9f3;
+            border-radius: 18px;
+            padding: 45px 25px;
+            color: #59677d;
+        }
+        .sin-telefonos .icono {
+            font-size: 65px;
             margin-bottom: 15px;
         }
-
-        .telefono-card p {
-            color: #666;
-            line-height: 1.6;
+        .sin-telefonos h3 {
+            color: #174a91;
+            font-size: 24px;
             margin-bottom: 10px;
         }
-
-        .aviso {
-            margin-top: 35px;
-            background: #eee8f4;
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
+        /* =========================
+           INFORMACIÓN
+        ========================= */
+        .telefono-info {
+            padding: 25px;
         }
-
-        .aviso h2 {
-            color: #5b2a86;
+        .telefono-info h3 {
+            color: #174a91;
+            font-size: 22px;
             margin-bottom: 12px;
         }
-
-        .aviso p {
-            color: #555;
+        .telefono-info p {
+            color: #59677d;
             line-height: 1.6;
-            max-width: 700px;
-            margin: 0 auto 25px;
+            margin-bottom: 8px;
         }
-
+        /* =========================
+           PRECIO
+        ========================= */
+        .precio {
+            color: #174a91 !important;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        /* =========================
+           DISPONIBILIDAD
+        ========================= */
+        .disponible {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 7px 14px;
+            border-radius: 20px;
+            background: #e7f8ed;
+            color: #16803c;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .no-disponible {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 7px 14px;
+            border-radius: 20px;
+            background: #ffe5e5;
+            color: #b42318;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        /* =========================
+           CONSULTA
+        ========================= */
+        .consulta {
+            margin-top: 55px;
+            background: #dce9ff;
+            padding: 40px 30px;
+            border-radius: 18px;
+            text-align: center;
+            border:
+                1px solid #c5d9f3;
+        }
+        .consulta h2 {
+            color: #174a91;
+            margin-bottom: 15px;
+        }
+        .consulta p {
+            color: #344967;
+            max-width: 750px;
+            margin: 0 auto 25px;
+            line-height: 1.6;
+        }
+        /* =========================
+           WHATSAPP
+        ========================= */
         .boton-whatsapp {
             display: inline-block;
             background: #25D366;
@@ -106,273 +240,307 @@
             padding: 14px 25px;
             border-radius: 10px;
             font-weight: bold;
+            transition: 0.3s;
         }
-
         .boton-whatsapp:hover {
             background: #1ebe5d;
+            transform:
+                translateY(-3px);
         }
-
-        @media (max-width: 800px) {
-
+        /* =========================
+           TABLET
+        ========================= */
+        @media (max-width: 900px) {
+            .telefonos-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+        }
+        /* =========================
+           CELULAR
+        ========================= */
+        @media (max-width: 600px) {
+            .telefonos-header {
+                padding:
+                    65px 6%;
+            }
             .telefonos-header h1 {
-                font-size: 34px;
+                font-size: 36px;
             }
-
             .catalogo {
-                padding: 45px 6%;
+                padding:
+                    50px 6%;
             }
-
-            .telefono-card {
-                padding: 25px 18px;
+            .telefonos-grid {
+                grid-template-columns:
+                    1fr;
             }
-
+            .telefono-imagen {
+                height: 270px;
+            }
         }
-
     </style>
-
 </head>
-
 <body>
-
-    <!-- ENCABEZADO -->
-
+    <!-- =========================
+         ENCABEZADO
+    ========================= -->
     <header class="header">
-
-        <a href="index.html" class="logo">
+        <a href="index.html"
+           class="logo">
             Cell <span>Jah</span>
         </a>
-
         <nav class="menu">
-
             <a href="index.html">
                 Inicio
             </a>
-
             <a href="servicios.html">
                 Reparaciones
             </a>
-
             <a href="accesorios.html">
                 Accesorios
             </a>
-
             <a href="telefono.html">
                 Teléfonos
             </a>
-
             <a href="contacto.html">
                 Contacto
             </a>
-
             <a href="ubicacion.html">
                 📍 Cómo llegar
             </a>
-
             <a class="whatsapp"
                href="https://wa.me/50375638371"
                target="_blank">
                 WhatsApp
             </a>
-
         </nav>
-
     </header>
-
-
-    <!-- CONTENIDO -->
-
+    <!-- =========================
+         CONTENIDO
+    ========================= -->
     <main class="contenido">
-
-
         <!-- ENCABEZADO -->
-
         <section class="telefonos-header">
-
             <h1>
                 📱 Teléfonos disponibles
             </h1>
-
             <p>
-                Consulta los teléfonos usados que
-                tengamos disponibles actualmente.
+                Consulta los teléfonos usados disponibles
+                actualmente en Cell Jah.
             </p>
-
         </section>
-
-
         <!-- CATÁLOGO -->
-
         <section class="catalogo">
-
             <h2>
-                Teléfonos usados
+                Teléfonos disponibles
             </h2>
-
             <p class="intro">
-                La disponibilidad cambia constantemente.
-                Escríbenos para conocer los modelos
-                disponibles y sus precios actuales.
+                Aquí encontrarás los teléfonos
+                disponibles actualmente en Cell Jah.
             </p>
-
-
-            <div class="telefono-card">
-
-                <div class="telefono-icono">
-                    📱
-                </div>
-
-                <h3>
-                    Consulta nuestros equipos disponibles
-                </h3>
-
-                <p>
-                    En Cell Jah podemos tener diferentes
-                    modelos de teléfonos usados.
-                </p>
-
-                <p>
-                    Para conocer qué equipos tenemos
-                    disponibles actualmente, contáctanos
-                    directamente.
-                </p>
-
-                <br>
-
-                <a class="boton-whatsapp"
-                   href="https://wa.me/50375638371"
-                   target="_blank">
-
-                    💬 Consultar teléfonos
-
-                </a>
-
+            <!--
+                 AQUÍ APARECERÁN AUTOMÁTICAMENTE
+                 LOS TELÉFONOS DEL PROPIETARIO
+            -->
+            <div
+                class="telefonos-grid"
+                id="telefonos-container">
             </div>
-
-
-            <!-- INFORMACIÓN -->
-
-            <div class="aviso">
-
+            <!-- =========================
+                 CONSULTA
+            ========================= -->
+            <div class="consulta">
                 <h2>
-                    ¿Buscas un modelo específico?
+                    ¿Buscas un teléfono específico?
                 </h2>
-
                 <p>
-                    Escríbenos por WhatsApp indicando la
-                    marca y modelo que estás buscando.
-                    Te podremos informar si tenemos alguno
-                    disponible.
+                    Escríbenos por WhatsApp indicando
+                    la marca y modelo que estás buscando.
                 </p>
-
-                <a class="boton-whatsapp"
-                   href="https://wa.me/50375638371"
-                   target="_blank">
-
-                    📲 Preguntar por un teléfono
-
+                <a
+                    class="boton-whatsapp"
+                    href="https://wa.me/50375638371"
+                    target="_blank">
+                    💬 Consultar teléfonos
                 </a>
-
             </div>
-
         </section>
-
     </main>
-
-
-    <!-- PIE DE PÁGINA -->
-
+    <!-- =========================
+         PIE DE PÁGINA
+    ========================= -->
     <footer class="footer">
-
         <div class="footer-contenido">
-
             <div>
-
                 <h3>
                     Cell Jah
                 </h3>
-
                 <p>
                     Reparación y servicio técnico
                     de celulares.
                 </p>
-
                 <p>
                     Accesorios y teléfonos disponibles.
                 </p>
-
             </div>
-
-
             <div>
-
                 <h3>
                     Contacto
                 </h3>
-
                 <p>
                     📱 WhatsApp: 7563-8371
                 </p>
-
                 <p>
                     💬 Atención por WhatsApp
                 </p>
-
-                <p>
-                    📍 Cell Jah
-                </p>
-
             </div>
-
-
-            <div>
-
-                <h3>
-                    Horario de atención
-                </h3>
-
-                <p>
-                    Lunes a sábado:
-                    7:00 a. m. - 4:00 p. m.
-                </p>
-
-                <p>
-                    Domingo:
-                    7:00 a. m. - 12:00 p. m.
-                </p>
-
-            </div>
-
-
-            <div>
-
-                <h3>
-                    Ubicación
-                </h3>
-
-                <p>
-                    Encuéntranos en nuestro local.
-                </p>
-
-                <a href="https://maps.app.goo.gl/SsG3PmejGsieqbSR9?g_st=ic"
-                   target="_blank">
-
-                    🗺️ Ver ubicación en Google Maps
-
-                </a>
-
-            </div>
-
         </div>
-
-
         <div class="copyright">
-
-            ©️ 2026 Cell Jah - Todos los derechos reservados.
-
+            ©️ 2026 Cell Jah -
+            Todos los derechos reservados.
         </div>
-
     </footer>
-
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+    <script>
+        const contenedor =
+            document.getElementById(
+                "telefonos-container"
+            );
+        function cargarTelefonos() {
+            const telefonos =
+                JSON.parse(
+                    localStorage.getItem(
+                        "telefonosCellJah"
+                    )
+                ) || [];
+            contenedor.innerHTML = "";
+            /*
+             * SI NO HAY TELÉFONOS
+             */
+            if (telefonos.length === 0) {
+                contenedor.innerHTML = `
+                    <div class="sin-telefonos">
+                        <div class="icono">
+                            📱
+                        </div>
+                        <h3>
+                            Próximamente
+                        </h3>
+                        <p>
+                            En este momento no hay
+                            teléfonos disponibles.
+                        </p>
+                        <p>
+                            Consulta por WhatsApp
+                            para conocer los equipos
+                            que pueden estar disponibles.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+            /*
+             * MOSTRAR TELÉFONOS
+             */
+            telefonos.forEach(
+                function(telefono) {
+                    const tarjeta =
+                        document.createElement(
+                            "div"
+                        );
+                    tarjeta.className =
+                        "telefono-card";
+                    /*
+                     * IMAGEN
+                     */
+                    let imagenHTML;
+                    if (telefono.imagen) {
+                        imagenHTML = `
+                            <img
+                                src="${telefono.imagen}"
+                                alt="${telefono.modelo}"
+                            >
+                        `;
+                    } else {
+                        imagenHTML = `
+                            <div
+                                class="telefono-placeholder"
+                                style="
+                                    width:85px;
+                                    height:85px;
+                                    border-radius:50%;
+                                    background:#c5d9f3;
+                                    display:flex;
+                                    align-items:center;
+                                    justify-content:center;
+                                    font-size:48px;
+                                "
+                            >
+                                📱
+                            </div>
+                        `;
+                    }
+                    /*
+                     * DISPONIBILIDAD
+                     */
+                    let disponibilidadHTML;
+                    if (
+                        telefono.disponibilidad
+                        === "Disponible"
+                    ) {
+                        disponibilidadHTML = `
+                            <span class="disponible">
+                                Disponible
+                            </span>
+                        `;
+                    } else {
+                        disponibilidadHTML = `
+                            <span class="no-disponible">
+                                No disponible
+                            </span>
+                        `;
+                    }
+                    /*
+                     * TARJETA COMPLETA
+                     */
+                    tarjeta.innerHTML = `
+                        <div class="telefono-imagen">
+                            ${imagenHTML}
+                        </div>
+                        <div class="telefono-info">
+                            <h3>
+                                ${telefono.modelo}
+                            </h3>
+                            <p>
+                                ${telefono.descripcion}
+                            </p>
+                            <p class="precio">
+                                ${telefono.precio}
+                            </p>
+                            ${disponibilidadHTML}
+                        </div>
+                    `;
+                    contenedor.appendChild(
+                        tarjeta
+                    );
+                }
+            );
+        }
+        /*
+         * CARGAR AL ABRIR LA PÁGINA
+         */
+        cargarTelefonos();
+        /*
+         * ACTUALIZAR SI CAMBIA
+         * EL CONTENIDO DEL NAVEGADOR
+         */
+        window.addEventListener(
+            "storage",
+            cargarTelefonos
+        );
+    </script>
 </body>
-
 </html>

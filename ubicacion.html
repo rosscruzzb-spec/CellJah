@@ -1,279 +1,335 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Ubicación | Cell Jah</title>
-
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Cómo llegar | Cell Jah</title>
     <link rel="stylesheet" href="style.css">
-
     <style>
-
+        /* =========================
+           ENCABEZADO
+        ========================= */
         .ubicacion-header {
-            background: linear-gradient(135deg, #5b2a86, #8e54c7);
+            background: linear-gradient(
+                135deg,
+                #174a91,
+                #3f72b5
+            );
             color: white;
             text-align: center;
-            padding: 60px 8%;
+            padding: 80px 8%;
         }
-
         .ubicacion-header h1 {
-            font-size: 42px;
-            margin-bottom: 15px;
+            font-size: 48px;
+            margin-bottom: 18px;
         }
-
         .ubicacion-header p {
-            font-size: 18px;
+            font-size: 19px;
             max-width: 700px;
             margin: auto;
             line-height: 1.6;
         }
-
+        /* =========================
+           CONTENIDO
+        ========================= */
         .ubicacion {
-            padding: 60px 8%;
-            max-width: 1200px;
+            padding: 70px 8%;
+            max-width: 1000px;
             margin: auto;
         }
-
+        /* =========================
+           TARJETA
+        ========================= */
         .ubicacion-card {
+            position: relative;
             background: white;
-            padding: 35px;
+            padding: 45px 35px;
             border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
             text-align: center;
+            border: 2px solid transparent;
+            box-shadow:
+                0 5px 20px
+                rgba(16, 47, 99, 0.08);
+            overflow: hidden;
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
         }
-
+        /* Línea azul superior */
+        .ubicacion-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #174a91;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition:
+                transform 0.3s ease;
+        }
+        /* Efecto de la tarjeta */
+        .ubicacion-card:hover {
+            transform:
+                translateY(-8px);
+            border-color:
+                #9bbbe3;
+            box-shadow:
+                0 12px 28px
+                rgba(16, 47, 99, 0.16);
+        }
+        .ubicacion-card:hover::before {
+            transform:
+                scaleX(1);
+        }
+        /* =========================
+           ICONO
+        ========================= */
+        .ubicacion-icono {
+            width: 90px;
+            height: 90px;
+            margin:
+                0 auto 22px;
+            border-radius: 50%;
+            background:
+                #dce9ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 52px;
+            transition:
+                transform 0.3s ease,
+                background 0.3s ease;
+        }
+        .ubicacion-card:hover
+        .ubicacion-icono {
+            transform:
+                scale(1.08);
+            background:
+                #c5d9f3;
+        }
+        /* =========================
+           TÍTULO
+        ========================= */
         .ubicacion-card h2 {
-            color: #5b2a86;
-            margin-bottom: 15px;
+            color:
+                #174a91;
+            font-size:
+                30px;
+            margin-bottom:
+                18px;
         }
-
+        /* =========================
+           TEXTO
+        ========================= */
         .ubicacion-card p {
-            color: #555;
-            line-height: 1.6;
-            margin-bottom: 25px;
+            color:
+                #59677d;
+            line-height:
+                1.7;
+            max-width:
+                700px;
+            margin:
+                0 auto 25px;
         }
-
+        /* =========================
+           BOTÓN MAPA
+        ========================= */
         .boton-mapa {
-            display: inline-block;
-            background: #5b2a86;
-            color: white;
-            text-decoration: none;
-            padding: 14px 25px;
-            border-radius: 10px;
-            font-weight: bold;
+            display:
+                inline-block;
+            background:
+                #174a91;
+            color:
+                white;
+            text-decoration:
+                none;
+            padding:
+                15px 28px;
+            border-radius:
+                10px;
+            font-weight:
+                bold;
+            box-shadow:
+                0 5px 15px
+                rgba(23, 74, 145, 0.20);
+            transition:
+                transform 0.3s ease,
+                background 0.3s ease,
+                box-shadow 0.3s ease;
         }
-
         .boton-mapa:hover {
-            background: #7b3db0;
+            background:
+                #3f72b5;
+            transform:
+                translateY(-3px);
+            box-shadow:
+                0 8px 20px
+                rgba(23, 74, 145, 0.30);
         }
-
+        /* =========================
+           INFORMACIÓN
+        ========================= */
+        .nota {
+            margin-top:
+                30px;
+            background:
+                #dce9ff;
+            padding:
+                25px;
+            border-radius:
+                15px;
+            border:
+                1px solid #c5d9f3;
+            color:
+                #344967;
+            line-height:
+                1.6;
+        }
+        .nota strong {
+            color:
+                #174a91;
+        }
+        /* =========================
+           CELULARES
+        ========================= */
         @media (max-width: 800px) {
-
+            .ubicacion-header {
+                padding:
+                    65px 6%;
+            }
             .ubicacion-header h1 {
-                font-size: 34px;
+                font-size:
+                    36px;
             }
-
             .ubicacion {
-                padding: 45px 6%;
+                padding:
+                    50px 6%;
             }
-
+            .ubicacion-card {
+                padding:
+                    35px 20px;
+            }
         }
-
     </style>
-
 </head>
-
 <body>
-
-    <!-- ENCABEZADO -->
-
+    <!-- =========================
+         ENCABEZADO
+    ========================= -->
     <header class="header">
-
-        <a href="index.html" class="logo">
+        <a href="index.html"
+           class="logo">
             Cell <span>Jah</span>
         </a>
-
         <nav class="menu">
-
             <a href="index.html">
                 Inicio
             </a>
-
             <a href="servicios.html">
                 Reparaciones
             </a>
-
             <a href="accesorios.html">
                 Accesorios
             </a>
-
             <a href="telefono.html">
                 Teléfonos
             </a>
-
             <a href="contacto.html">
                 Contacto
             </a>
-
             <a href="ubicacion.html">
                 📍 Cómo llegar
             </a>
-
             <a class="whatsapp"
                href="https://wa.me/50375638371"
                target="_blank">
                 WhatsApp
             </a>
-
         </nav>
-
     </header>
-
-
-    <!-- CONTENIDO -->
-
+    <!-- =========================
+         CONTENIDO
+    ========================= -->
     <main class="contenido">
-
         <section class="ubicacion-header">
-
             <h1>
-                📍 Ubicación de Cell Jah
+                📍 Cómo llegar
             </h1>
-
             <p>
-                Encuentra nuestro local y utiliza
-                Google Maps para saber cómo llegar.
+                Encuentra fácilmente el local de
+                Cell Jah utilizando Google Maps.
             </p>
-
         </section>
-
-
         <section class="ubicacion">
-
             <div class="ubicacion-card">
-
+                <div class="ubicacion-icono">
+                    🗺️
+                </div>
                 <h2>
-                    🗺️ Nuestra ubicación
+                    Encuentra Cell Jah
                 </h2>
-
                 <p>
-                    Consulta nuestra ubicación en
-                    Google Maps y utiliza la opción
-                    de cómo llegar para encontrar
-                    el local.
+                    Abre nuestra ubicación en Google Maps
+                    y utiliza la opción de navegación para
+                    obtener indicaciones hasta nuestro local.
                 </p>
-
+                <!-- =========================
+                     NUEVA UBICACIÓN
+                ========================= -->
                 <a class="boton-mapa"
-                   href="https://maps.app.goo.gl/SsG3PmejGsieqbSR9?g_st=ic"
+                   href="https://maps.app.goo.gl/pip7wmvYa269NJWc7"
                    target="_blank">
-
-                    📍 Abrir ubicación en Google Maps
-
+                    📍 Abrir Google Maps
                 </a>
-
+                <div class="nota">
+                    <strong>
+                        ℹ️ Encuéntranos fácilmente
+                    </strong>
+                    <br><br>
+                    Consulta nuestra ubicación en Google Maps
+                    y utiliza la opción de navegación para
+                    llegar directamente al local.
+                </div>
             </div>
-
         </section>
-
     </main>
-
-
-    <!-- PIE DE PÁGINA -->
-
+    <!-- =========================
+         PIE DE PÁGINA
+    ========================= -->
     <footer class="footer">
-
         <div class="footer-contenido">
-
             <div>
-
                 <h3>
                     Cell Jah
                 </h3>
-
                 <p>
                     Reparación y servicio técnico
                     de celulares.
                 </p>
-
                 <p>
                     Accesorios y teléfonos disponibles.
                 </p>
-
             </div>
-
-
             <div>
-
                 <h3>
                     Contacto
                 </h3>
-
                 <p>
                     📱 WhatsApp: 7563-8371
                 </p>
-
                 <p>
                     💬 Atención por WhatsApp
                 </p>
-
-                <p>
-                    📍 Cell Jah
-                </p>
-
             </div>
-
-
-            <div>
-
-                <h3>
-                    Horario de atención
-                </h3>
-
-                <p>
-                    Lunes a sábado:
-                    7:00 a. m. - 4:00 p. m.
-                </p>
-
-                <p>
-                    Domingo:
-                    7:00 a. m. - 12:00 p. m.
-                </p>
-
-            </div>
-
-
-            <div>
-
-                <h3>
-                    Ubicación
-                </h3>
-
-                <p>
-                    Encuéntranos en nuestro local.
-                </p>
-
-                <a href="https://maps.app.goo.gl/SsG3PmejGsieqbSR9?g_st=ic"
-                   target="_blank">
-
-                    🗺️ Ver ubicación en Google Maps
-
-                </a>
-
-            </div>
-
         </div>
-
-
         <div class="copyright">
-
-            ©️ 2026 Cell Jah - Todos los derechos reservados.
-
+            ©️ 2026 Cell Jah -
+            Todos los derechos reservados.
         </div>
-
     </footer>
-
 </body>
-
 </html>

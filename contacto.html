@@ -1,385 +1,346 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
     <title>Contacto | Cell Jah</title>
-
     <link rel="stylesheet" href="style.css">
-
     <style>
-
+        /* =========================
+           ENCABEZADO
+        ========================= */
         .contacto-header {
-            background: linear-gradient(135deg, #5b2a86, #8e54c7);
+            background: linear-gradient(
+                135deg,
+                #174a91,
+                #3f72b5
+            );
             color: white;
             text-align: center;
-            padding: 60px 8%;
+            padding: 80px 8%;
         }
-
         .contacto-header h1 {
-            font-size: 42px;
-            margin-bottom: 15px;
+            font-size: 48px;
+            margin-bottom: 18px;
         }
-
         .contacto-header p {
-            font-size: 18px;
+            font-size: 19px;
             max-width: 700px;
             margin: auto;
             line-height: 1.6;
         }
-
+        /* =========================
+           CONTENIDO
+        ========================= */
         .contacto {
-            padding: 60px 8%;
-            max-width: 1200px;
+            padding: 70px 8%;
+            max-width: 1100px;
             margin: auto;
         }
-
         .contacto-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 30px;
-            align-items: stretch;
         }
-
+        /* =========================
+           TARJETAS
+        ========================= */
         .tarjeta-contacto {
+            position: relative;
             background: white;
             padding: 35px;
             border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+            box-shadow:
+                0 5px 20px rgba(16, 47, 99, 0.08);
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+            overflow: hidden;
         }
-
+        /* Línea azul superior */
+        .tarjeta-contacto::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #174a91;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.3s ease;
+        }
+        /* Efecto de la tarjeta */
+        .tarjeta-contacto:hover {
+            transform: translateY(-8px);
+            border-color: #9bbbe3;
+            box-shadow:
+                0 12px 28px rgba(16, 47, 99, 0.16);
+        }
+        .tarjeta-contacto:hover::before {
+            transform: scaleX(1);
+        }
+        /* =========================
+           TÍTULOS
+        ========================= */
         .tarjeta-contacto h2 {
-            color: #5b2a86;
-            margin-bottom: 20px;
+            color: #174a91;
+            margin-bottom: 25px;
         }
-
+        /* =========================
+           DATOS
+        ========================= */
         .dato {
-            margin-bottom: 18px;
-            color: #555;
-            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #59677d;
+            line-height: 1.7;
         }
-
         .dato strong {
-            color: #292333;
+            color: #174a91;
         }
-
-        .boton-whatsapp {
+        /* =========================
+           BOTONES
+        ========================= */
+        .boton {
             display: inline-block;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-top: 8px;
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+        .boton:hover {
+            transform: translateY(-3px);
+        }
+        /* =========================
+           WHATSAPP
+        ========================= */
+        .boton-whatsapp {
             background: #25D366;
             color: white;
-            text-decoration: none;
-            padding: 14px 25px;
-            border-radius: 10px;
-            font-weight: bold;
-            margin-top: 10px;
+            box-shadow:
+                0 5px 15px rgba(37, 211, 102, 0.20);
         }
-
         .boton-whatsapp:hover {
             background: #1ebe5d;
+            box-shadow:
+                0 8px 20px rgba(37, 211, 102, 0.30);
         }
-
+        /* =========================
+           MAPA
+        ========================= */
         .boton-mapa {
-            display: inline-block;
-            background: #5b2a86;
+            background: #174a91;
             color: white;
-            text-decoration: none;
-            padding: 14px 25px;
-            border-radius: 10px;
-            font-weight: bold;
-            margin-top: 10px;
+            box-shadow:
+                0 5px 15px rgba(23, 74, 145, 0.20);
         }
-
         .boton-mapa:hover {
-            background: #7b3db0;
+            background: #3f72b5;
+            box-shadow:
+                0 8px 20px rgba(23, 74, 145, 0.30);
         }
-
+        /* =========================
+           MENSAJE
+        ========================= */
+        .mensaje {
+            color: #59677d;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        /* =========================
+           HORARIO
+        ========================= */
         .horario {
             margin-top: 30px;
-            background: #eee8f4;
-            padding: 30px;
+            background: #dce9ff;
+            padding: 35px;
             border-radius: 18px;
             text-align: center;
+            border: 1px solid #c5d9f3;
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
         }
-
+        .horario:hover {
+            transform: translateY(-5px);
+            box-shadow:
+                0 10px 25px rgba(16, 47, 99, 0.12);
+        }
         .horario h2 {
-            color: #5b2a86;
-            margin-bottom: 15px;
+            color: #174a91;
+            margin-bottom: 18px;
         }
-
         .horario p {
             margin: 10px 0;
-            color: #555;
+            color: #344967;
             font-size: 17px;
         }
-
-        .aviso-mapa {
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 15px;
-        }
-
+        /* =========================
+           CELULARES
+        ========================= */
         @media (max-width: 800px) {
-
+            .contacto-header {
+                padding: 65px 6%;
+            }
+            .contacto-header h1 {
+                font-size: 36px;
+            }
+            .contacto {
+                padding: 50px 6%;
+            }
             .contacto-grid {
                 grid-template-columns: 1fr;
             }
-
-            .contacto-header h1 {
-                font-size: 34px;
-            }
-
-            .contacto {
-                padding: 45px 6%;
-            }
-
         }
-
     </style>
-
 </head>
-
 <body>
-
+    <!-- ENCABEZADO -->
     <header class="header">
-
         <a href="index.html" class="logo">
             Cell <span>Jah</span>
         </a>
-
         <nav class="menu">
-
-            <a href="index.html">Inicio</a>
-
-            <a href="servicios.html">Reparaciones</a>
-
-            <a href="accesorios.html">Accesorios</a>
-
-            <a href="telefono.html">Teléfonos</a>
-
-            <a href="contacto.html">Contacto</a>
-
-            <a href="ubicacion.html">📍 Cómo llegar</a>
-
+            <a href="index.html">
+                Inicio
+            </a>
+            <a href="servicios.html">
+                Reparaciones
+            </a>
+            <a href="accesorios.html">
+                Accesorios
+            </a>
+            <a href="telefono.html">
+                Teléfonos
+            </a>
+            <a href="contacto.html">
+                Contacto
+            </a>
+            <a href="ubicacion.html">
+                📍 Cómo llegar
+            </a>
             <a class="whatsapp"
                href="https://wa.me/50375638371"
                target="_blank">
                 WhatsApp
             </a>
-
         </nav>
-
     </header>
-
-
+    <!-- CONTENIDO -->
     <main class="contenido">
-
+        <!-- ENCABEZADO -->
         <section class="contacto-header">
-
-            <h1>📍 Contacta con Cell Jah</h1>
-
+            <h1>
+                📞 Contacto
+            </h1>
             <p>
-                ¿Necesitas reparar tu celular,
-                consultar un accesorio o preguntar
-                por un teléfono? Estamos para ayudarte.
+                ¿Necesitas información sobre una reparación,
+                accesorio o teléfono? Comunícate con Cell Jah.
             </p>
-
         </section>
-
-
+        <!-- INFORMACIÓN -->
         <section class="contacto">
-
             <div class="contacto-grid">
-
-
+                <!-- CONTACTO -->
                 <div class="tarjeta-contacto">
-
-                    <h2>📞 Información de contacto</h2>
-
+                    <h2>
+                        📱 Comunícate con nosotros
+                    </h2>
                     <div class="dato">
-
-                        <strong>📱 WhatsApp</strong><br>
-
+                        <strong>
+                            WhatsApp
+                        </strong>
+                        <br>
                         7563-8371
-
                     </div>
-
-
                     <div class="dato">
-
-                        <strong>📍 Ubicación</strong><br>
-
-                        Cell Jah
-
+                        <strong>
+                            Atención
+                        </strong>
+                        <br>
+                        Atención directamente por WhatsApp.
                     </div>
-
-
-                    <div class="dato">
-
-                        <strong>🕐 Horario</strong><br>
-
-                        Lunes a sábado:
-                        7:00 a. m. - 4:00 p. m.<br>
-
-                        Domingo:
-                        7:00 a. m. - 12:00 p. m.
-
-                    </div>
-
-
-                    <a class="boton-whatsapp"
+                    <a class="boton boton-whatsapp"
                        href="https://wa.me/50375638371"
                        target="_blank">
-
                         💬 Escribir por WhatsApp
-
                     </a>
-
-
-                    <br>
-
-
-                    <a class="boton-mapa"
-                       href="https://maps.app.goo.gl/SsG3PmejGsieqbSR9?g_st=ic"
-                       target="_blank">
-
-                        🗺️ Cómo llegar
-
-                    </a>
-
                 </div>
-
-
+                <!-- UBICACIÓN -->
                 <div class="tarjeta-contacto">
-
-                    <h2>🗺️ Nuestra ubicación</h2>
-
-                    <p class="aviso-mapa">
-
-                        Consulta nuestra ubicación en Google Maps
-                        y utiliza la opción de cómo llegar para
-                        encontrar el local.
-
+                    <h2>
+                        📍 Visítanos
+                    </h2>
+                    <p class="mensaje">
+                        Si prefieres visitarnos personalmente,
+                        puedes consultar nuestra ubicación
+                        y utilizar Google Maps para encontrar
+                        el local.
                     </p>
-
-
-                    <a class="boton-mapa"
+                    <a class="boton boton-mapa"
                        href="https://maps.app.goo.gl/SsG3PmejGsieqbSR9?g_st=ic"
                        target="_blank">
-
-                        📍 Abrir ubicación en Google Maps
-
+                        🗺️ Ver ubicación
                     </a>
-
                 </div>
-
             </div>
-
-
+            <!-- HORARIO -->
             <div class="horario">
-
-                <h2>🕐 Horario de atención</h2>
-
+                <h2>
+                    🕐 Horario de atención
+                </h2>
                 <p>
-                    <strong>Lunes a sábado:</strong>
+                    <strong>
+                        Lunes a sábado:
+                    </strong>
                     7:00 a. m. - 4:00 p. m.
                 </p>
-
                 <p>
-                    <strong>Domingo:</strong>
+                    <strong>
+                        Domingo:
+                    </strong>
                     7:00 a. m. - 12:00 p. m.
                 </p>
-
             </div>
-
         </section>
-
     </main>
-
-
+    <!-- PIE DE PÁGINA -->
     <footer class="footer">
-
         <div class="footer-contenido">
-
             <div>
-                <h3>Cell Jah</h3>
-
+                <h3>
+                    Cell Jah
+                </h3>
                 <p>
                     Reparación y servicio técnico
                     de celulares.
                 </p>
-
                 <p>
                     Accesorios y teléfonos disponibles.
                 </p>
             </div>
-
-
             <div>
-
-                <h3>Contacto</h3>
-
+                <h3>
+                    Contacto
+                </h3>
                 <p>
                     📱 WhatsApp: 7563-8371
                 </p>
-
                 <p>
                     💬 Atención por WhatsApp
                 </p>
-
-                <p>
-                    📍 Cell Jah
-                </p>
-
             </div>
-
-
-            <div>
-
-                <h3>Horario de atención</h3>
-
-                <p>
-                    Lunes a sábado:
-                    7:00 a. m. - 4:00 p. m.
-                </p>
-
-                <p>
-                    Domingo:
-                    7:00 a. m. - 12:00 p. m.
-                </p>
-
-            </div>
-
-
-            <div>
-
-                <h3>Ubicación</h3>
-
-                <p>
-                    Encuéntranos en nuestro local.
-                </p>
-
-                <a href="https://maps.app.goo.gl/SsG3PmejGsieqbSR9?g_st=ic"
-                   target="_blank">
-
-                    🗺️ Ver ubicación en Google Maps
-
-                </a>
-
-            </div>
-
         </div>
-
-
         <div class="copyright">
-
             ©️ 2026 Cell Jah - Todos los derechos reservados.
-
         </div>
-
     </footer>
-
 </body>
-
 </html>

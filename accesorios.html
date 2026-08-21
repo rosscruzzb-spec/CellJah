@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Accesorios | Cell Jah</title>
 
@@ -11,143 +11,462 @@
 
     <style>
 
+        /* =========================
+           ENCABEZADO
+        ========================= */
+
         .accesorios-header {
-            background: linear-gradient(135deg, #5b2a86, #8e54c7);
+            background:
+                linear-gradient(
+                    135deg,
+                    #174a91,
+                    #3f72b5
+                );
+
             color: white;
             text-align: center;
-            padding: 60px 8%;
+            padding: 80px 8%;
         }
 
         .accesorios-header h1 {
-            font-size: 42px;
-            margin-bottom: 15px;
+            font-size: 48px;
+            margin-bottom: 18px;
         }
 
         .accesorios-header p {
-            font-size: 18px;
+            font-size: 19px;
             max-width: 700px;
             margin: auto;
             line-height: 1.6;
         }
 
+
+        /* =========================
+           CATÁLOGO
+        ========================= */
+
         .catalogo {
-            padding: 60px 8%;
+            padding: 70px 8%;
             max-width: 1200px;
             margin: auto;
         }
 
         .catalogo h2 {
             text-align: center;
-            color: #5b2a86;
+            color: #174a91;
             font-size: 32px;
-            margin-bottom: 12px;
+            margin-bottom: 15px;
         }
 
         .intro {
             text-align: center;
-            max-width: 700px;
-            margin: 0 auto 40px;
-            color: #666;
+            max-width: 750px;
+            margin: 0 auto 45px;
+            color: #59677d;
             line-height: 1.6;
         }
 
+
+        /* =========================
+           PRODUCTOS
+        ========================= */
+
         .productos {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns:
+                repeat(3, 1fr);
             gap: 25px;
         }
 
+
+        /* =========================
+           TARJETA
+        ========================= */
+
         .producto {
+            position: relative;
             background: white;
-            border-radius: 15px;
-            padding: 30px 20px;
+            border-radius: 18px;
+            padding: 35px 25px;
             text-align: center;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            transition: 0.3s;
+
+            border: 2px solid transparent;
+
+            box-shadow:
+                0 5px 20px
+                rgba(16, 47, 99, 0.08);
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+
+            overflow: hidden;
+        }
+
+        .producto::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 5px;
+
+            background: #174a91;
+
+            transform: scaleX(0);
+
+            transform-origin: center;
+
+            transition:
+                transform 0.3s ease;
         }
 
         .producto:hover {
-            transform: translateY(-6px);
+            transform:
+                translateY(-8px);
+
+            border-color:
+                #9bbbe3;
+
+            box-shadow:
+                0 12px 28px
+                rgba(16, 47, 99, 0.16);
         }
+
+        .producto:hover::before {
+            transform:
+                scaleX(1);
+        }
+
+
+        /* =========================
+           IMAGEN
+        ========================= */
+
+        .producto-imagen {
+            width: 100%;
+            height: 190px;
+
+            margin-bottom: 20px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #dce9ff,
+                    #edf3fc
+                );
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+        }
+
+        .producto-imagen img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+
+            padding: 12px;
+
+            box-sizing: border-box;
+
+            transition:
+                transform 0.3s ease;
+        }
+
+        .producto:hover
+        .producto-imagen img {
+            transform:
+                scale(1.05);
+        }
+
+
+        /* =========================
+           ICONO
+        ========================= */
 
         .producto-icono {
-            font-size: 55px;
-            margin-bottom: 15px;
+            width: 75px;
+            height: 75px;
+
+            margin: 0 auto 18px;
+
+            border-radius: 50%;
+
+            background: #dce9ff;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 42px;
+
+            transition:
+                transform 0.3s ease,
+                background 0.3s ease;
         }
 
+        .producto:hover
+        .producto-icono {
+            transform:
+                scale(1.08);
+
+            background:
+                #c5d9f3;
+        }
+
+
+        /* =========================
+           INFORMACIÓN
+        ========================= */
+
         .producto h3 {
-            color: #5b2a86;
-            margin-bottom: 10px;
+            color: #174a91;
+
+            margin-bottom: 12px;
+
+            font-size: 20px;
         }
 
         .producto p {
-            color: #666;
-            line-height: 1.5;
+            color: #59677d;
+
+            line-height: 1.6;
+
+            margin-bottom: 8px;
         }
 
-        .consulta {
-            margin-top: 45px;
-            background: #eee8f4;
-            padding: 35px;
-            border-radius: 15px;
+
+        /* =========================
+           PRECIO
+        ========================= */
+
+        .precio {
+            color: #174a91 !important;
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            margin-top: 15px;
+        }
+
+
+        /* =========================
+           DISPONIBILIDAD
+        ========================= */
+
+        .disponible {
+            display: inline-block;
+
+            margin-top: 12px;
+
+            padding: 7px 14px;
+
+            border-radius: 20px;
+
+            background: #e7f8ed;
+
+            color: #16803c;
+
+            font-weight: bold;
+
+            font-size: 14px;
+        }
+
+        .no-disponible {
+            display: inline-block;
+
+            margin-top: 12px;
+
+            padding: 7px 14px;
+
+            border-radius: 20px;
+
+            background: #ffe5e5;
+
+            color: #b42318;
+
+            font-weight: bold;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           SIN ACCESORIOS
+        ========================= */
+
+        .sin-accesorios {
+            grid-column: 1 / -1;
+
             text-align: center;
+
+            background: #eef4fc;
+
+            border:
+                1px solid #c5d9f3;
+
+            border-radius: 18px;
+
+            padding: 45px 25px;
+
+            color: #59677d;
+        }
+
+        .sin-accesorios .icono-vacio {
+            font-size: 60px;
+
+            margin-bottom: 15px;
+        }
+
+        .sin-accesorios h3 {
+            color: #174a91;
+
+            margin-bottom: 10px;
+        }
+
+
+        /* =========================
+           CONSULTA
+        ========================= */
+
+        .consulta {
+            margin-top: 55px;
+
+            background: #dce9ff;
+
+            padding: 40px 30px;
+
+            border-radius: 18px;
+
+            text-align: center;
+
+            border:
+                1px solid #c5d9f3;
         }
 
         .consulta h2 {
-            color: #5b2a86;
+            color: #174a91;
+
             margin-bottom: 15px;
         }
 
         .consulta p {
-            color: #555;
-            max-width: 700px;
+            color: #344967;
+
+            max-width: 750px;
+
             margin: 0 auto 25px;
+
             line-height: 1.6;
         }
 
+
+        /* =========================
+           WHATSAPP
+        ========================= */
+
         .boton-whatsapp {
             display: inline-block;
+
             background: #25D366;
+
             color: white;
+
             text-decoration: none;
+
             padding: 14px 25px;
+
             border-radius: 10px;
+
             font-weight: bold;
+
+            transition: 0.3s;
         }
 
         .boton-whatsapp:hover {
             background: #1ebe5d;
+
+            transform:
+                translateY(-3px);
         }
 
-        @media (max-width: 800px) {
+
+        /* =========================
+           TABLET
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .productos {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        /* =========================
+           CELULAR
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .accesorios-header {
+                padding: 65px 6%;
+            }
+
+            .accesorios-header h1 {
+                font-size: 36px;
+            }
+
+            .catalogo {
+                padding: 50px 6%;
+            }
 
             .productos {
                 grid-template-columns: 1fr;
             }
 
-            .accesorios-header h1 {
-                font-size: 34px;
-            }
-
-            .catalogo {
-                padding: 45px 6%;
+            .producto-imagen {
+                height: 210px;
             }
 
         }
 
     </style>
-
 </head>
+
 
 <body>
 
-    <!-- ENCABEZADO -->
+
+    <!-- =========================
+         ENCABEZADO
+    ========================= -->
 
     <header class="header">
 
-        <a href="index.html" class="logo">
+        <a
+            href="index.html"
+            class="logo">
+
             Cell <span>Jah</span>
+
         </a>
+
 
         <nav class="menu">
 
@@ -175,10 +494,13 @@
                 📍 Cómo llegar
             </a>
 
-            <a class="whatsapp"
-               href="https://wa.me/50375638371"
-               target="_blank">
+            <a
+                class="whatsapp"
+                href="https://wa.me/50375638371"
+                target="_blank">
+
                 WhatsApp
+
             </a>
 
         </nav>
@@ -186,7 +508,9 @@
     </header>
 
 
-    <!-- CONTENIDO -->
+    <!-- =========================
+         CONTENIDO
+    ========================= -->
 
     <main class="contenido">
 
@@ -207,136 +531,37 @@
         </section>
 
 
-        <!-- CATÁLOGO -->
+        <!-- =========================
+             CATÁLOGO
+        ========================= -->
 
         <section class="catalogo">
 
             <h2>
-                Lo que puedes encontrar
+                Accesorios disponibles
             </h2>
 
             <p class="intro">
-                Consulta la disponibilidad de nuestros
-                accesorios. Los modelos y existencias
-                pueden variar.
+                Consulta los accesorios disponibles
+                actualmente en Cell Jah.
             </p>
 
 
-            <div class="productos">
+            <!--
+                AQUÍ JAVASCRIPT MOSTRARÁ
+                LOS ACCESORIOS DEL PROPIETARIO
+            -->
 
-
-                <div class="producto">
-
-                    <div class="producto-icono">
-                        🔌
-                    </div>
-
-                    <h3>
-                        Cargadores
-                    </h3>
-
-                    <p>
-                        Cargadores para diferentes modelos
-                        y tipos de conexión.
-                    </p>
-
-                </div>
-
-
-                <div class="producto">
-
-                    <div class="producto-icono">
-                        🔗
-                    </div>
-
-                    <h3>
-                        Cables
-                    </h3>
-
-                    <p>
-                        Cables de carga y transferencia
-                        para diferentes dispositivos.
-                    </p>
-
-                </div>
-
-
-                <div class="producto">
-
-                    <div class="producto-icono">
-                        🎧
-                    </div>
-
-                    <h3>
-                        Audífonos
-                    </h3>
-
-                    <p>
-                        Audífonos y accesorios de audio
-                        según disponibilidad.
-                    </p>
-
-                </div>
-
-
-                <div class="producto">
-
-                    <div class="producto-icono">
-                        📱
-                    </div>
-
-                    <h3>
-                        Protectores
-                    </h3>
-
-                    <p>
-                        Protectores y fundas para diferentes
-                        modelos de celulares.
-                    </p>
-
-                </div>
-
-
-                <div class="producto">
-
-                    <div class="producto-icono">
-                        🛡️
-                    </div>
-
-                    <h3>
-                        Vidrios templados
-                    </h3>
-
-                    <p>
-                        Protección para la pantalla de
-                        diferentes modelos.
-                    </p>
-
-                </div>
-
-
-                <div class="producto">
-
-                    <div class="producto-icono">
-                        ⚡
-                    </div>
-
-                    <h3>
-                        Adaptadores
-                    </h3>
-
-                    <p>
-                        Adaptadores y otros accesorios
-                        disponibles en el local.
-                    </p>
-
-                </div>
-
+            <div
+                class="productos"
+                id="lista-accesorios">
 
             </div>
 
 
-            <!-- CONSULTA -->
+            <!-- =========================
+                 CONSULTA
+            ========================= -->
 
             <div class="consulta">
 
@@ -345,15 +570,16 @@
                 </h2>
 
                 <p>
-                    Escríbenos por WhatsApp indicando el
-                    modelo de tu celular y el accesorio que
-                    necesitas. Te confirmaremos la
+                    Escríbenos por WhatsApp indicando
+                    el modelo de tu celular y el accesorio
+                    que necesitas. Te confirmaremos la
                     disponibilidad.
                 </p>
 
-                <a class="boton-whatsapp"
-                   href="https://wa.me/50375638371"
-                   target="_blank">
+                <a
+                    class="boton-whatsapp"
+                    href="https://wa.me/50375638371"
+                    target="_blank">
 
                     💬 Consultar disponibilidad
 
@@ -366,7 +592,9 @@
     </main>
 
 
-    <!-- PIE DE PÁGINA -->
+    <!-- =========================
+         PIE DE PÁGINA
+    ========================= -->
 
     <footer class="footer">
 
@@ -404,49 +632,6 @@
                     💬 Atención por WhatsApp
                 </p>
 
-                <p>
-                    📍 Cell Jah
-                </p>
-
-            </div>
-
-
-            <div>
-
-                <h3>
-                    Horario de atención
-                </h3>
-
-                <p>
-                    Lunes a sábado:
-                    7:00 a. m. - 4:00 p. m.
-                </p>
-
-                <p>
-                    Domingo:
-                    7:00 a. m. - 12:00 p. m.
-                </p>
-
-            </div>
-
-
-            <div>
-
-                <h3>
-                    Ubicación
-                </h3>
-
-                <p>
-                    Encuéntranos en nuestro local.
-                </p>
-
-                <a href="https://maps.app.goo.gl/SsG3PmejGsieqbSR9?g_st=ic"
-                   target="_blank">
-
-                    🗺️ Ver ubicación en Google Maps
-
-                </a>
-
             </div>
 
         </div>
@@ -454,12 +639,240 @@
 
         <div class="copyright">
 
-            ©️ 2026 Cell Jah - Todos los derechos reservados.
+            ©️ 2026 Cell Jah -
+            Todos los derechos reservados.
 
         </div>
 
     </footer>
 
-</body>
 
+    <!-- =========================
+         JAVASCRIPT
+         CONECTAR CON PROPIETARIO
+    ========================= -->
+
+    <script>
+
+        /* =========================
+           OBTENER ACCESORIOS
+        ========================= */
+
+        let accesorios =
+            JSON.parse(
+                localStorage.getItem(
+                    "accesoriosCellJah"
+                )
+            ) || [];
+
+
+        const lista =
+            document.getElementById(
+                "lista-accesorios"
+            );
+
+
+        /* =========================
+           MOSTRAR ACCESORIOS
+        ========================= */
+
+        function mostrarAccesorios() {
+
+            lista.innerHTML = "";
+
+
+            /* SI NO HAY ACCESORIOS */
+
+            if (
+                accesorios.length === 0
+            ) {
+
+                lista.innerHTML = `
+
+                    <div class="sin-accesorios">
+
+                        <div class="icono-vacio">
+                            🛒
+                        </div>
+
+                        <h3>
+                            Próximamente
+                        </h3>
+
+                        <p>
+                            Actualmente no hay
+                            accesorios registrados.
+                        </p>
+
+                        <p>
+                            Consulta nuestra
+                            disponibilidad por WhatsApp.
+                        </p>
+
+                    </div>
+
+                `;
+
+                return;
+            }
+
+
+            /* =========================
+               CREAR TARJETAS
+            ========================= */
+
+            accesorios.forEach(
+                function(
+                    accesorio
+                ) {
+
+                    const tarjeta =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    tarjeta.className =
+                        "producto";
+
+
+                    /* IMAGEN */
+
+                    let imagenHTML = "";
+
+                    if (
+                        accesorio.imagen
+                    ) {
+
+                        imagenHTML = `
+
+                            <div class="producto-imagen">
+
+                                <img
+                                    src="${accesorio.imagen}"
+                                    alt="${accesorio.nombre}"
+                                >
+
+                            </div>
+
+                        `;
+
+                    } else {
+
+                        imagenHTML = `
+
+                            <div class="producto-icono">
+
+                                🛒
+
+                            </div>
+
+                        `;
+
+                    }
+
+
+                    /* DISPONIBILIDAD */
+
+                    let disponibilidadHTML = "";
+
+
+                    if (
+                        accesorio.disponibilidad
+                        === "Disponible"
+                    ) {
+
+                        disponibilidadHTML = `
+
+                            <span class="disponible">
+
+                                Disponible
+
+                            </span>
+
+                        `;
+
+                    } else {
+
+                        disponibilidadHTML = `
+
+                            <span class="no-disponible">
+
+                                No disponible
+
+                            </span>
+
+                        `;
+
+                    }
+
+
+                    /* TARJETA COMPLETA */
+
+                    tarjeta.innerHTML = `
+
+                        ${imagenHTML}
+
+                        <div class="producto-info">
+
+                            <h3>
+                                ${accesorio.nombre}
+                            </h3>
+
+                            <p>
+                                ${accesorio.descripcion}
+                            </p>
+
+                            <p class="precio">
+                                ${accesorio.precio}
+                            </p>
+
+                            ${disponibilidadHTML}
+
+                        </div>
+
+                    `;
+
+
+                    lista.appendChild(
+                        tarjeta
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =========================
+           INICIAR
+        ========================= */
+
+        mostrarAccesorios();
+
+
+        /* =========================
+           ACTUALIZAR SI CAMBIA
+        ========================= */
+
+        window.addEventListener(
+            "storage",
+            function() {
+
+                accesorios =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "accesoriosCellJah"
+                        )
+                    ) || [];
+
+                mostrarAccesorios();
+
+            }
+        );
+
+    </script>
+
+
+</body>
 </html>

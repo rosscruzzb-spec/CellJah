@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Administrar accesorios | Cell Jah</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #eef4fc;
+        }
+        .admin {
+            min-height: 100vh;
+            padding: 60px 6%;
+        }
+        .admin-contenedor {
+            max-width: 1100px;
+            margin: auto;
+        }
+        .admin-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .admin-header h1 {
+            color: #174a91;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+        .admin-header p {
+            color: #59677d;
+            line-height: 1.6;
+        }
+        .volver {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #174a91;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .volver:hover {
+            color: #3f72b5;
+            text-decoration: underline;
+        }
+        .admin-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow:
+                0 8px 30px rgba(16, 47, 99, 0.10);
+            margin-bottom: 35px;
+        }
+        .admin-card h2 {
+            color: #174a91;
+            margin-bottom: 25px;
+        }
+        .campo {
+            margin-bottom: 20px;
+        }
+        .campo label {
+            display: block;
+            color: #174a91;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .campo input,
+        .campo textarea,
+        .campo select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 15px;
+            border: 1px solid #c5d9f3;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            font-family: inherit;
+        }
+        .campo textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+        .campo input:focus,
+        .campo textarea:focus,
+        .campo select:focus {
+            border-color: #174a91;
+            box-shadow:
+                0 0 0 3px #dce9ff;
+        }
+        .preview {
+            width: 180px;
+            height: 150px;
+            margin: 15px auto 25px;
+            border-radius: 15px;
+            background: #dce9ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid #c5d9f3;
+        }
+        .preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: none;
+        }
+        .preview-icono {
+            font-size: 55px;
+        }
+        .boton {
+            border: none;
+            padding: 13px 22px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .boton-agregar {
+            background: #174a91;
+            color: white;
+            width: 100%;
+        }
+        .boton-agregar:hover {
+            background: #3f72b5;
+            transform: translateY(-2px);
+            box-shadow:
+                0 7px 18px rgba(23, 74, 145, 0.25);
+        }
+        .boton-cancelar {
+            background: #e5eaf2;
+            color: #344967;
+            margin-top: 10px;
+            width: 100%;
+            display: none;
+        }
+        .boton-cancelar:hover {
+            background: #d5dce8;
+        }
+        .accesorios-lista {
+            display: grid;
+            grid-template-columns:
+                repeat(3, 1fr);
+            gap: 25px;
+        }
+        .accesorio-admin {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow:
+                0 5px 20px rgba(16, 47, 99, 0.08);
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+        .accesorio-admin:hover {
+            transform: translateY(-5px);
+            border-color: #9bbbe3;
+        }
+        .accesorio-imagen {
+            width: 100%;
+            height: 190px;
+            background:
+                linear-gradient(
+                    135deg,
+                    #dce9ff,
+                    #edf3fc
+                );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .accesorio-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+        .accesorio-info {
+            padding: 22px;
+        }
+        .accesorio-info h3 {
+            color: #174a91;
+            margin-bottom: 10px;
+        }
+        .accesorio-info p {
+            color: #59677d;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+        .precio {
+            color: #174a91 !important;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .acciones {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .boton-editar {
+            background: #dce9ff;
+            color: #174a91;
+            flex: 1;
+        }
+        .boton-editar:hover {
+            background: #c5d9f3;
+        }
+        .boton-eliminar {
+            background: #ffe5e5;
+            color: #b42318;
+            flex: 1;
+        }
+        .boton-eliminar:hover {
+            background: #ffd0d0;
+        }
+        .sin-accesorios {
+            text-align: center;
+            background: #eef4fc;
+            border: 1px solid #c5d9f3;
+            border-radius: 18px;
+            padding: 40px 25px;
+            color: #59677d;
+            grid-column: 1 / -1;
+        }
+        .sin-accesorios div {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+        .sin-accesorios h3 {
+            color: #174a91;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 900px) {
+            .accesorios-lista {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .admin {
+                padding: 40px 5%;
+            }
+            .admin-card {
+                padding: 25px 20px;
+            }
+            .admin-header h1 {
+                font-size: 30px;
+            }
+            .accesorios-lista {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="admin">
+        <div class="admin-contenedor">
+            <a
+                href="panel-propietario.html"
+                class="volver">
+                ← Volver al panel del propietario
+            </a>
+            <div class="admin-header">
+                <h1>
+                    🛒 Administrar accesorios
+                </h1>
+                <p>
+                    Agrega, edita o elimina los accesorios
+                    que aparecerán en la página de Cell Jah.
+                </p>
+            </div>
+            <!-- =========================
+                 FORMULARIO
+            ========================= -->
+            <section class="admin-card">
+                <h2 id="titulo-formulario">
+                    ➕ Agregar accesorio
+                </h2>
+                <form id="formulario-accesorio">
+                    <div class="campo">
+                        <label for="nombre">
+                            Nombre del accesorio
+                        </label>
+                        <input
+                            type="text"
+                            id="nombre"
+                            placeholder="Ejemplo: Cargador USB-C"
+                            required
+                        >
+                    </div>
+                    <div class="campo">
+                        <label for="fotografia">
+                            Fotografía del accesorio
+                        </label>
+                        <input
+                            type="file"
+                            id="fotografia"
+                            accept="image/*"
+                        >
+                    </div>
+                    <div class="preview">
+                        <div
+                            class="preview-icono"
+                            id="preview-icono">
+                            🛒
+                        </div>
+                        <img
+                            id="preview-imagen"
+                            alt="Vista previa"
+                        >
+                    </div>
+                    <div class="campo">
+                        <label for="descripcion">
+                            Descripción
+                        </label>
+                        <textarea
+                            id="descripcion"
+                            placeholder="Describe el accesorio..."
+                            required
+                        ></textarea>
+                    </div>
+                    <div class="campo">
+                        <label for="precio">
+                            Precio
+                        </label>
+                        <input
+                            type="text"
+                            id="precio"
+                            placeholder="Ejemplo: $15.00"
+                            required
+                        >
+                    </div>
+                    <div class="campo">
+                        <label for="disponibilidad">
+                            Disponibilidad
+                        </label>
+                        <select
+                            id="disponibilidad"
+                            required>
+                            <option value="Disponible">
+                                Disponible
+                            </option>
+                            <option value="No disponible">
+                                No disponible
+                            </option>
+                        </select>
+                    </div>
+                    <button
+                        type="submit"
+                        class="boton boton-agregar"
+                        id="boton-guardar">
+                        ➕ Agregar accesorio
+                    </button>
+                    <button
+                        type="button"
+                        class="boton boton-cancelar"
+                        id="boton-cancelar">
+                        Cancelar edición
+                    </button>
+                </form>
+            </section>
+            <!-- =========================
+                 ACCESORIOS REGISTRADOS
+            ========================= -->
+            <section class="admin-card">
+                <h2>
+                    📦 Accesorios registrados
+                </h2>
+                <div
+                    class="accesorios-lista"
+                    id="lista-accesorios">
+                </div>
+            </section>
+        </div>
+    </main>
+    <script>
+        const formulario =
+            document.getElementById(
+                "formulario-accesorio"
+            );
+        const lista =
+            document.getElementById(
+                "lista-accesorios"
+            );
+        const fotografia =
+            document.getElementById(
+                "fotografia"
+            );
+        const previewImagen =
+            document.getElementById(
+                "preview-imagen"
+            );
+        const previewIcono =
+            document.getElementById(
+                "preview-icono"
+            );
+        const botonGuardar =
+            document.getElementById(
+                "boton-guardar"
+            );
+        const botonCancelar =
+            document.getElementById(
+                "boton-cancelar"
+            );
+        const tituloFormulario =
+            document.getElementById(
+                "titulo-formulario"
+            );
+        let accesorios =
+            JSON.parse(
+                localStorage.getItem(
+                    "accesoriosCellJah"
+                )
+            ) || [];
+        let indiceEditando = -1;
+        /* =========================
+           VISTA PREVIA
+        ========================= */
+        fotografia.addEventListener(
+            "change",
+            function() {
+                const archivo =
+                    fotografia.files[0];
+                if (!archivo) {
+                    return;
+                }
+                const lector =
+                    new FileReader();
+                lector.onload =
+                    function(evento) {
+                        previewImagen.src =
+                            evento.target.result;
+                        previewImagen.style.display =
+                            "block";
+                        previewIcono.style.display =
+                            "none";
+                    };
+                lector.readAsDataURL(
+                    archivo
+                );
+            }
+        );
+        /* =========================
+           MOSTRAR ACCESORIOS
+        ========================= */
+        function mostrarAccesorios() {
+            lista.innerHTML = "";
+            if (accesorios.length === 0) {
+                lista.innerHTML = `
+                    <div class="sin-accesorios">
+                        <div>
+                            🛒
+                        </div>
+                        <h3>
+                            No hay accesorios registrados
+                        </h3>
+                        <p>
+                            Agrega el primer accesorio
+                            utilizando el formulario.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+            accesorios.forEach(
+                function(accesorio, indice) {
+                    const tarjeta =
+                        document.createElement(
+                            "div"
+                        );
+                    tarjeta.className =
+                        "accesorio-admin";
+                    tarjeta.innerHTML = `
+                        <div class="accesorio-imagen">
+                            ${
+                                accesorio.imagen
+                                ?
+                                `<img
+                                    src="${accesorio.imagen}"
+                                    alt="${accesorio.nombre}"
+                                >`
+                                :
+                                `<span
+                                    style="
+                                        font-size:55px;
+                                    ">
+                                    🛒
+                                </span>`
+                            }
+                        </div>
+                        <div class="accesorio-info">
+                            <h3>
+                                ${accesorio.nombre}
+                            </h3>
+                            <p>
+                                ${accesorio.descripcion}
+                            </p>
+                            <p class="precio">
+                                ${accesorio.precio}
+                            </p>
+                            <p>
+                                <strong>
+                                    ${accesorio.disponibilidad}
+                                </strong>
+                            </p>
+                            <div class="acciones">
+                                <button
+                                    class="boton boton-editar"
+                                    onclick="editarAccesorio(${indice})">
+                                    ✏️ Editar
+                                </button>
+                                <button
+                                    class="boton boton-eliminar"
+                                    onclick="eliminarAccesorio(${indice})">
+                                    🗑️ Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    lista.appendChild(
+                        tarjeta
+                    );
+                }
+            );
+        }
+        /* =========================
+           AGREGAR / EDITAR
+        ========================= */
+        formulario.addEventListener(
+            "submit",
+            function(evento) {
+                evento.preventDefault();
+                const nombre =
+                    document.getElementById(
+                        "nombre"
+                    ).value.trim();
+                const descripcion =
+                    document.getElementById(
+                        "descripcion"
+                    ).value.trim();
+                const precio =
+                    document.getElementById(
+                        "precio"
+                    ).value.trim();
+                const disponibilidad =
+                    document.getElementById(
+                        "disponibilidad"
+                    ).value;
+                const archivo =
+                    fotografia.files[0];
+                function guardarAccesorio(
+                    imagen
+                ) {
+                    const nuevoAccesorio = {
+                        nombre:
+                            nombre,
+                        descripcion:
+                            descripcion,
+                        precio:
+                            precio,
+                        disponibilidad:
+                            disponibilidad,
+                        imagen:
+                            imagen || ""
+                    };
+                    if (
+                        indiceEditando === -1
+                    ) {
+                        accesorios.push(
+                            nuevoAccesorio
+                        );
+                    } else {
+                        /*
+                         * Si no se selecciona
+                         * una nueva foto,
+                         * conservamos la anterior.
+                         */
+                        if (
+                            !imagen &&
+                            accesorios[
+                                indiceEditando
+                            ].imagen
+                        ) {
+                            nuevoAccesorio.imagen =
+                                accesorios[
+                                    indiceEditando
+                                ].imagen;
+                        }
+                        accesorios[
+                            indiceEditando
+                        ] =
+                            nuevoAccesorio;
+                    }
+                    localStorage.setItem(
+                        "accesoriosCellJah",
+                        JSON.stringify(
+                            accesorios
+                        )
+                    );
+                    mostrarAccesorios();
+                    cancelarEdicion();
+                }
+                if (archivo) {
+                    const lector =
+                        new FileReader();
+                    lector.onload =
+                        function(evento) {
+                            guardarAccesorio(
+                                evento.target.result
+                            );
+                        };
+                    lector.readAsDataURL(
+                        archivo
+                    );
+                } else {
+                    guardarAccesorio("");
+                }
+            }
+        );
+        /* =========================
+           EDITAR
+        ========================= */
+        function editarAccesorio(
+            indice
+        ) {
+            const accesorio =
+                accesorios[indice];
+            document.getElementById(
+                "nombre"
+            ).value =
+                accesorio.nombre;
+            document.getElementById(
+                "descripcion"
+            ).value =
+                accesorio.descripcion;
+            document.getElementById(
+                "precio"
+            ).value =
+                accesorio.precio;
+            document.getElementById(
+                "disponibilidad"
+            ).value =
+                accesorio.disponibilidad;
+            if (accesorio.imagen) {
+                previewImagen.src =
+                    accesorio.imagen;
+                previewImagen.style.display =
+                    "block";
+                previewIcono.style.display =
+                    "none";
+            }
+            indiceEditando =
+                indice;
+            tituloFormulario.textContent =
+                "✏️ Editar accesorio";
+            botonGuardar.textContent =
+                "💾 Guardar cambios";
+            botonCancelar.style.display =
+                "block";
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+        /* =========================
+           ELIMINAR
+        ========================= */
+        function eliminarAccesorio(
+            indice
+        ) {
+            const confirmar =
+                confirm(
+                    "¿Seguro que deseas eliminar este accesorio?"
+                );
+            if (!confirmar) {
+                return;
+            }
+            accesorios.splice(
+                indice,
+                1
+            );
+            localStorage.setItem(
+                "accesoriosCellJah",
+                JSON.stringify(
+                    accesorios
+                )
+            );
+            mostrarAccesorios();
+        }
+        /* =========================
+           CANCELAR EDICIÓN
+        ========================= */
+        function cancelarEdicion() {
+            indiceEditando =
+                -1;
+            formulario.reset();
+            tituloFormulario.textContent =
+                "➕ Agregar accesorio";
+            botonGuardar.textContent =
+                "➕ Agregar accesorio";
+            botonCancelar.style.display =
+                "none";
+            previewImagen.src =
+                "";
+            previewImagen.style.display =
+                "none";
+            previewIcono.style.display =
+                "block";
+        }
+        botonCancelar.addEventListener(
+            "click",
+            cancelarEdicion
+        );
+        /* =========================
+           INICIAR
+        ========================= */
+        mostrarAccesorios();
+    </script>
+</body>
+</html>

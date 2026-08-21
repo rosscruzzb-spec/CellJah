@@ -3,46 +3,42 @@
     margin: 0;
     padding: 0;
 }
-
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f7f5fa;
-    color: #292333;
+    background-color: #f4f7fc;
+    color: #17233a;
 }
-
-/* ENCABEZADO */
-
+/* =========================
+   ENCABEZADO
+========================= */
 .header {
-    background: #5b2a86;
+    background: #102f63;
     color: white;
     padding: 15px 6%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    box-shadow: 0 3px 12px rgba(16, 47, 99, 0.20);
 }
-
 .logo {
     font-size: 28px;
     font-weight: bold;
     text-decoration: none;
     color: white;
 }
-
 .logo span {
-    color: #e3c6ff;
+    color: #dce9ff;
 }
-
-/* MENÚ */
-
+/* =========================
+   MENÚ
+========================= */
 .menu {
     display: flex;
     gap: 8px;
     align-items: center;
     flex-wrap: wrap;
 }
-
 .menu a {
     color: white;
     text-decoration: none;
@@ -51,90 +47,85 @@ body {
     font-size: 15px;
     transition: 0.3s;
 }
-
 .menu a:hover {
-    background-color: #7b3db0;
+    background-color: #174a91;
 }
-
-/* BOTÓN WHATSAPP */
-
+/* =========================
+   WHATSAPP
+========================= */
 .whatsapp {
     background-color: #25D366 !important;
     font-weight: bold;
 }
-
 .whatsapp:hover {
     background-color: #1ebe5d !important;
 }
-
-/* CONTENIDO */
-
+/* =========================
+   CONTENIDO
+========================= */
 .contenido {
     min-height: 70vh;
 }
-
-/* PIE DE PÁGINA */
-
+/* =========================
+   PIE DE PÁGINA
+========================= */
 .footer {
-    background-color: #24152f;
+    background-color: #102f63;
     color: white;
     padding: 35px 6%;
     margin-top: 40px;
 }
-
 .footer-contenido {
     display: flex;
     justify-content: space-between;
     gap: 30px;
     flex-wrap: wrap;
 }
-
 .footer h3 {
     margin-bottom: 10px;
-    color: #d9b7f7;
+    color: #dce9ff;
 }
-
 .footer p {
     margin-bottom: 7px;
-    color: #ddd;
+    color: #e8f0ff;
 }
-
 .footer a {
-    color: #d9b7f7;
+    color: #dce9ff;
     text-decoration: none;
+    transition: 0.3s;
 }
-
+.footer a:hover {
+    color: white;
+}
+/* =========================
+   COPYRIGHT
+========================= */
 .copyright {
     text-align: center;
-    border-top: 1px solid #493655;
+    border-top: 1px solid #31598e;
     margin-top: 25px;
     padding-top: 20px;
-    color: #aaa;
+    color: #c8d9f0;
 }
-
-/* VISTA PARA CELULARES */
-
+/* =========================
+   CELULARES
+========================= */
 @media (max-width: 768px) {
-
     .header {
         justify-content: center;
         text-align: center;
         gap: 15px;
     }
-
     .menu {
         justify-content: center;
     }
-
     .menu a {
         font-size: 14px;
         padding: 8px 10px;
     }
-
     .logo {
         width: 100%;
     }
-
     .footer-contenido {
         flex-direction: column;
         text-align: center;

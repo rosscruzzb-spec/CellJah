@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Administrar teléfonos | Cell Jah</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #eef4fc;
+        }
+        .admin {
+            padding: 60px 6%;
+            max-width: 1100px;
+            margin: auto;
+        }
+        .admin-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .admin-header h1 {
+            color: #174a91;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        .admin-header p {
+            color: #59677d;
+        }
+        .formulario {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow:
+                0 8px 30px rgba(16,47,99,0.10);
+            margin-bottom: 45px;
+        }
+        .formulario h2 {
+            color: #174a91;
+            margin-bottom: 25px;
+        }
+        .campo {
+            margin-bottom: 20px;
+        }
+        .campo label {
+            display: block;
+            color: #174a91;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .campo input,
+        .campo textarea,
+        .campo select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 15px;
+            border: 1px solid #c5d9f3;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+        }
+        .campo textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .campo input:focus,
+        .campo textarea:focus,
+        .campo select:focus {
+            border-color: #174a91;
+            box-shadow:
+                0 0 0 3px #dce9ff;
+        }
+        .boton {
+            border: none;
+            padding: 13px 22px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-right: 8px;
+        }
+        .boton-principal {
+            background: #174a91;
+            color: white;
+        }
+        .boton-principal:hover {
+            background: #102f63;
+            transform: translateY(-3px);
+        }
+        .boton-cancelar {
+            background: #dce9ff;
+            color: #174a91;
+        }
+        .boton-cancelar:hover {
+            background: #c5d9f3;
+        }
+        .lista h2 {
+            color: #174a91;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .telefonos {
+            display: grid;
+            grid-template-columns:
+                repeat(3, 1fr);
+            gap: 25px;
+        }
+        .telefono {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow:
+                0 5px 20px rgba(16,47,99,0.10);
+            transition: 0.3s;
+        }
+        .telefono:hover {
+            transform: translateY(-5px);
+            box-shadow:
+                0 12px 28px rgba(16,47,99,0.16);
+        }
+        .telefono-imagen {
+            height: 220px;
+            background: #dce9ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .telefono-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .telefono-info {
+            padding: 22px;
+        }
+        .telefono-info h3 {
+            color: #174a91;
+            margin-bottom: 10px;
+        }
+        .telefono-info p {
+            color: #59677d;
+            line-height: 1.5;
+            margin: 7px 0;
+        }
+        .precio {
+            color: #174a91 !important;
+            font-size: 19px;
+            font-weight: bold;
+        }
+        .estado {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #e7f8ed;
+            color: #16803c;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .estado.no {
+            background: #ffe5e5;
+            color: #b42318;
+        }
+        .acciones {
+            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+        }
+        .boton-editar {
+            flex: 1;
+            background: #dce9ff;
+            color: #174a91;
+        }
+        .boton-editar:hover {
+            background: #c5d9f3;
+        }
+        .boton-eliminar {
+            flex: 1;
+            background: #ffe5e5;
+            color: #b42318;
+        }
+        .boton-eliminar:hover {
+            background: #ffd0d0;
+        }
+        .volver {
+            display: inline-block;
+            margin-top: 40px;
+            color: #174a91;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .volver:hover {
+            color: #3f72b5;
+            text-decoration: underline;
+        }
+        @media (max-width: 850px) {
+            .telefonos {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 600px) {
+            .admin {
+                padding: 45px 6%;
+            }
+            .formulario {
+                padding: 25px 20px;
+            }
+            .telefonos {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="admin">
+        <div class="admin-header">
+            <h1>
+                📱 Administrar teléfonos
+            </h1>
+            <p>
+                Agrega, edita o elimina los teléfonos
+                disponibles en Cell Jah.
+            </p>
+        </div>
+        <!-- FORMULARIO -->
+        <section class="formulario">
+            <h2 id="titulo-formulario">
+                ➕ Agregar teléfono
+            </h2>
+            <form id="formulario-telefono">
+                <div class="campo">
+                    <label for="modelo">
+                        Modelo del teléfono
+                    </label>
+                    <input
+                        type="text"
+                        id="modelo"
+                        placeholder="Ejemplo: iPhone 13"
+                        required
+                    >
+                </div>
+                <div class="campo">
+                    <label for="fotografia">
+                        Fotografía del teléfono
+                    </label>
+                    <input
+                        type="file"
+                        id="fotografia"
+                        accept="image/*"
+                    >
+                </div>
+                <div class="campo">
+                    <label for="descripcion">
+                        Descripción
+                    </label>
+                    <textarea
+                        id="descripcion"
+                        placeholder="Describe el estado y características del teléfono..."
+                        required
+                    ></textarea>
+                </div>
+                <div class="campo">
+                    <label for="precio">
+                        Precio
+                    </label>
+                    <input
+                        type="text"
+                        id="precio"
+                        placeholder="Ejemplo: $250"
+                        required
+                    >
+                </div>
+                <div class="campo">
+                    <label for="disponibilidad">
+                        Disponibilidad
+                    </label>
+                    <select id="disponibilidad">
+                        <option value="Disponible">
+                            Disponible
+                        </option>
+                        <option value="No disponible">
+                            No disponible
+                        </option>
+                    </select>
+                </div>
+                <button
+                    type="submit"
+                    class="boton boton-principal"
+                    id="boton-guardar">
+                    Agregar teléfono
+                </button>
+                <button
+                    type="button"
+                    class="boton boton-cancelar"
+                    id="boton-cancelar"
+                    style="display:none;">
+                    Cancelar edición
+                </button>
+            </form>
+        </section>
+        <!-- LISTA -->
+        <section class="lista">
+            <h2>
+                📋 Teléfonos registrados
+            </h2>
+            <div
+                class="telefonos"
+                id="lista-telefonos">
+            </div>
+        </section>
+        <a
+            href="panel-propietario.html"
+            class="volver">
+            ← Volver al panel del propietario
+        </a>
+    </main>
+    <script>
+        let telefonos =
+            JSON.parse(
+                localStorage.getItem("telefonosCellJah")
+            ) || [];
+        let indiceEditando = -1;
+        const formulario =
+            document.getElementById(
+                "formulario-telefono"
+            );
+        const lista =
+            document.getElementById(
+                "lista-telefonos"
+            );
+        const tituloFormulario =
+            document.getElementById(
+                "titulo-formulario"
+            );
+        const botonGuardar =
+            document.getElementById(
+                "boton-guardar"
+            );
+        const botonCancelar =
+            document.getElementById(
+                "boton-cancelar"
+            );
+        function guardarDatos() {
+            localStorage.setItem(
+                "telefonosCellJah",
+                JSON.stringify(telefonos)
+            );
+        }
+        function mostrarTelefonos() {
+            lista.innerHTML = "";
+            if (telefonos.length === 0) {
+                lista.innerHTML = `
+                    <p style="
+                        grid-column:1/-1;
+                        text-align:center;
+                        color:#59677d;
+                    ">
+                        No hay teléfonos registrados todavía.
+                    </p>
+                `;
+                return;
+            }
+            telefonos.forEach(
+                (telefono, indice) => {
+                    const tarjeta =
+                        document.createElement("div");
+                    tarjeta.className = "telefono";
+                    const imagen =
+                        telefono.imagen
+                        ? `
+                            <img
+                                src="${telefono.imagen}"
+                                alt="${telefono.modelo}"
+                            >
+                          `
+                        : `
+                            <span style="
+                                font-size:70px;
+                            ">
+                                📱
+                            </span>
+                          `;
+                    const estadoClase =
+                        telefono.disponibilidad ===
+                        "Disponible"
+                        ? ""
+                        : "no";
+                    tarjeta.innerHTML = `
+                        <div class="telefono-imagen">
+                            ${imagen}
+                        </div>
+                        <div class="telefono-info">
+                            <h3>
+                                ${telefono.modelo}
+                            </h3>
+                            <p>
+                                ${telefono.descripcion}
+                            </p>
+                            <p class="precio">
+                                ${telefono.precio}
+                            </p>
+                            <span class="estado ${estadoClase}">
+                                ${telefono.disponibilidad}
+                            </span>
+                            <div class="acciones">
+                                <button
+                                    class="boton boton-editar"
+                                    onclick="editarTelefono(${indice})">
+                                    ✏️ Editar
+                                </button>
+                                <button
+                                    class="boton boton-eliminar"
+                                    onclick="eliminarTelefono(${indice})">
+                                    🗑️ Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    lista.appendChild(tarjeta);
+                }
+            );
+        }
+        formulario.addEventListener(
+            "submit",
+            function(evento) {
+                evento.preventDefault();
+                const modelo =
+                    document.getElementById(
+                        "modelo"
+                    ).value.trim();
+                const descripcion =
+                    document.getElementById(
+                        "descripcion"
+                    ).value.trim();
+                const precio =
+                    document.getElementById(
+                        "precio"
+                    ).value.trim();
+                const disponibilidad =
+                    document.getElementById(
+                        "disponibilidad"
+                    ).value;
+                const archivo =
+                    document.getElementById(
+                        "fotografia"
+                    ).files[0];
+                function terminar(imagen) {
+                    const telefono = {
+                        modelo: modelo,
+                        descripcion: descripcion,
+                        precio: precio,
+                        disponibilidad:
+                            disponibilidad,
+                        imagen:
+                            imagen ||
+                            (
+                                indiceEditando >= 0
+                                ? telefonos[
+                                    indiceEditando
+                                  ].imagen
+                                : ""
+                            )
+                    };
+                    if (indiceEditando >= 0) {
+                        telefonos[
+                            indiceEditando
+                        ] = telefono;
+                    } else {
+                        telefonos.push(
+                            telefono
+                        );
+                    }
+                    guardarDatos();
+                    mostrarTelefonos();
+                    formulario.reset();
+                    indiceEditando = -1;
+                    tituloFormulario.textContent =
+                        "➕ Agregar teléfono";
+                    botonGuardar.textContent =
+                        "Agregar teléfono";
+                    botonCancelar.style.display =
+                        "none";
+                }
+                if (archivo) {
+                    const lector =
+                        new FileReader();
+                    lector.onload =
+                        function() {
+                            terminar(
+                                lector.result
+                            );
+                        };
+                    lector.readAsDataURL(
+                        archivo
+                    );
+                } else {
+                    terminar("");
+                }
+            }
+        );
+        function editarTelefono(indice) {
+            const telefono =
+                telefonos[indice];
+            indiceEditando = indice;
+            document.getElementById(
+                "modelo"
+            ).value =
+                telefono.modelo;
+            document.getElementById(
+                "descripcion"
+            ).value =
+                telefono.descripcion;
+            document.getElementById(
+                "precio"
+            ).value =
+                telefono.precio;
+            document.getElementById(
+                "disponibilidad"
+            ).value =
+                telefono.disponibilidad;
+            tituloFormulario.textContent =
+                "✏️ Editar teléfono";
+            botonGuardar.textContent =
+                "Guardar cambios";
+            botonCancelar.style.display =
+                "inline-block";
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+        function eliminarTelefono(indice) {
+            const confirmar =
+                confirm(
+                    "¿Seguro que deseas eliminar este teléfono?"
+                );
+            if (!confirmar) {
+                return;
+            }
+            telefonos.splice(
+                indice,
+                1
+            );
+            guardarDatos();
+            mostrarTelefonos();
+        }
+        botonCancelar.addEventListener(
+            "click",
+            function() {
+                formulario.reset();
+                indiceEditando = -1;
+                tituloFormulario.textContent =
+                    "➕ Agregar teléfono";
+                botonGuardar.textContent =
+                    "Agregar teléfono";
+                botonCancelar.style.display =
+                    "none";
+            }
+        );
+        mostrarTelefonos();
+    </script>
+</body>
+</html>
